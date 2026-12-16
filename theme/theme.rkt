@@ -104,18 +104,29 @@
                    (lambda (_ before path)
                      (string-append before (site-path st path)))))
 
+;; Promote only a matching opening heading. Retain its renderer-generated
+;; anchor and leave later headings, code samples and distinct titles alone.
+(define (title-and-body title html attrs)
+  (define first (regexp-match #px"^\\s*<h1( id=\"[^\"]*\")?>([^<]*)</h1>" html))
+  (if (and first title (equal? (third first) (escape-html title)))
+      (values (list 'raw (string-append "<h1" (attrs->html attrs)
+                                       (or (second first) "") ">" (third first) "</h1>"))
+              (substring html (string-length (car first))))
+      (values (list 'h1 attrs (or title "（无标题）")) html)))
+
 ;; post-page : site? doc? -> (listof any/c)
 (define (post-page st d)
   (define t (doc-title d))
   (define ts (doc-tags d))
+  (define-values (heading body) (title-and-body t (doc-html d) '((class "post-title"))))
   (page-shell
    st t
    `((article ()
               (header ((class "post-header"))
                       (p ((class "post-date"))
                          ,(string-join (doc-date d) "-"))
-                      (h1 ((class "post-title")) ,(or t "（无标题）")))
-              (raw ,(rebase-assets st (doc-html d)))
+                      ,heading)
+              (raw ,(rebase-assets st body))
               ,@(if (null? ts)
                     '()
                     `((footer ((class "post-tags"))
@@ -155,8 +166,9 @@
 ;; plain-page : site? string? string? -> (listof any/c)
 ;; A standalone page (about, products) from a rendered Markdown body.
 (define (plain-page st page-title body-html)
+  (define-values (heading body) (title-and-body page-title body-html '()))
   (page-shell
    st page-title
    `((article ()
-              (h1 () ,page-title)
-              (raw ,(string-append (rebase-assets st body-html) "\n"))))))
+              ,heading
+              (raw ,(string-append (rebase-assets st body) "\n"))))))

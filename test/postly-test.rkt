@@ -10,6 +10,7 @@
          racket/path
          racket/string
          "../build.rkt"
+         "../theme/theme.rkt"
          "../config.rkt"
          "../content.rkt")
 
@@ -60,6 +61,21 @@
 (check-true (string-contains? post-html "pic.png"))     ; default img src
 (check-true (string-contains? post-html "checked"))     ; task list
 (check-true (string-contains? post-html "[[raw]]"))     ; code literal
+
+;; A Markdown title should occur once with the original fragment target.
+(define (h1-count html) (length (regexp-match* #px"<h1(?: |>)" html)))
+(check-equal? (h1-count post-html) 1)
+(check-true (string-contains? post-html "id=\"hello-postly\""))
+(check-equal? (h1-count (file->string (build-path out "about" "index.html"))) 1)
+(define (render-page html)
+  (page->html (plain-page (site "Test" "https://example.org" '()) "A & B" html)))
+(define with-section (render-page "\n<h1 id=\"a\">A &amp; B</h1>\n<h1>Next</h1>"))
+(check-equal? (h1-count with-section) 2)
+(check-true (string-contains? with-section "<h1 id=\"a\">A &amp; B</h1>"))
+(check-true (string-contains? with-section "<h1>Next</h1>"))
+(check-equal? (h1-count (render-page "<h1>Different</h1>")) 2)
+(check-equal? (h1-count (render-page "<p>Intro</p><h1>A &amp; B</h1>")) 2)
+(check-equal? (h1-count (render-page "<p>Body only</p>")) 1)
 
 ;; pages, feeds, assets
 (check-true (file-exists? (build-path out "about" "index.html")))
