@@ -15,7 +15,7 @@ jobs:
       - name: Check out obsidian dependency (until it is on the catalog)
         uses: actions/checkout@v4
         with:
-          repository: turlamai/obsidian
+          repository: turlamai-labs/obsidian
           path: obsidian-pkg
       - uses: Bogdanp/setup-racket@v1.11
         with:
