@@ -2,15 +2,15 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Postly builds a static blog from Markdown or Obsidian notes. Use the CLI to build and preview a site. The optional [Obsidian plugin](https://github.com/turlamai/obsidian-postly) publishes selected notes and images to a GitHub content branch.
+Postly builds a static blog from Markdown or Obsidian notes. Use the CLI to build and preview a site. The optional [Obsidian plugin](https://github.com/turlamai-labs/obsidian-postly) publishes selected notes and images to a GitHub content branch.
 
 ## Install and run
 
 Install Racket, then install the Markdown parser and Postly:
 
 ```sh
-raco pkg install --auto --name obsidian https://github.com/turlamai/obsidian.git
-raco pkg install --auto --name postly https://github.com/turlamai/postly.git
+raco pkg install --auto --name obsidian https://github.com/turlamai-labs/obsidian.git
+raco pkg install --auto --name postly https://github.com/turlamai-labs/postly.git
 raco postly build ./site --out ./public
 raco postly serve ./site --port 8080
 ```

@@ -6,7 +6,7 @@
 
 ## 这是什么
 
-把 Markdown 或 Obsidian 笔记构建成纯静态博客的命令行工具：`raco postly build` 出站，`raco postly serve` 本机预览。零运行时 JavaScript。配套的 Obsidian 插件在 `turlamai/obsidian-postly`。
+把 Markdown 或 Obsidian 笔记构建成纯静态博客的命令行工具：`raco postly build` 出站，`raco postly serve` 本机预览。零运行时 JavaScript。配套的 Obsidian 插件在 `turlamai-labs/obsidian-postly`。
 
 ## 平台与入口
 

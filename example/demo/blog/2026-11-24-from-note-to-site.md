@@ -20,4 +20,4 @@ raco postly build ./site --out ./public
 
 This page was built from plain Markdown. The filename supplies the date and permalink, and the first heading supplies the title. Put posts in `blog/`, put images you want to publish in `assets/`, and build the site with the command above. The output includes the article, its image and an RSS feed.
 
-[查看这篇文章的 Markdown 源文件 / View the Markdown source](https://github.com/turlamai/postly/blob/main/example/demo/blog/2026-11-24-from-note-to-site.md)
+[查看这篇文章的 Markdown 源文件 / View the Markdown source](https://github.com/turlamai-labs/postly/blob/main/example/demo/blog/2026-11-24-from-note-to-site.md)
