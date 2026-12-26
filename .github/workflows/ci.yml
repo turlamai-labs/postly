@@ -6,7 +6,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       matrix:
         racket-version: ['stable', 'current']
@@ -17,12 +17,6 @@ jobs:
         with:
           repository: turlamai-labs/obsidian
           path: obsidian-pkg
-      - uses: Bogdanp/setup-racket@v1.11
-        with:
-          architecture: x64
-          distribution: full
-          variant: CS
-          version: ${{ matrix.racket-version }}
       - name: Install obsidian dependency
         run: |
           mv "$GITHUB_WORKSPACE/obsidian-pkg" "$RUNNER_TEMP/obsidian-pkg"
