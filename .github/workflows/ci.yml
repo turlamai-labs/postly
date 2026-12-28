@@ -1,12 +1,18 @@
 name: CI
 on:
   push:
+    paths-ignore: ["README.md", "README.zh-CN.md", "docs/family.css", "docs/family.js", "docs/site-kit.version"]
     branches: [main]
   pull_request:
+    paths-ignore: ["README.md", "README.zh-CN.md", "docs/family.css", "docs/family.js", "docs/site-kit.version"]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         racket-version: ['stable', 'current']
@@ -17,6 +23,12 @@ jobs:
         with:
           repository: turlamai-labs/obsidian
           path: obsidian-pkg
+      - uses: Bogdanp/setup-racket@v1.11
+        with:
+          architecture: x64
+          distribution: full
+          variant: CS
+          version: ${{ matrix.racket-version }}
       - name: Install obsidian dependency
         run: |
           mv "$GITHUB_WORKSPACE/obsidian-pkg" "$RUNNER_TEMP/obsidian-pkg"
